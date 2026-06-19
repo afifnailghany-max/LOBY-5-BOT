@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ 5 LOBBY PRO - FIF X AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ============================================================
+           CSS LENGKAP - 5 LOBBY PRO
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.06);
+            --glass-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+            --neon-blue: #00d4ff;
+            --neon-pink: #ff2d75;
+            --neon-purple: #a855f7;
+            --neon-gold: #fbbf24;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .bg-orbs .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.1;
+            animation: floatOrb 20s ease-in-out infinite alternate;
+        }
+
+        .bg-orbs .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: var(--neon-blue);
+            top: -100px;
+            left: -100px;
+        }
+
+        .bg-orbs .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: var(--neon-pink);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .bg-orbs .orb:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            background: var(--neon-purple);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: -10s;
+        }
+
+        @keyframes floatOrb {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(50px, -50px) scale(1.2);
+            }
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .main-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 520px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border-radius: 32px;
+            border: 1px solid var(--glass-border);
+            padding: 40px 32px;
+            box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .main-card:hover {
+            border-color: rgba(0, 212, 255, 0.15);
+            box-shadow: var(--glass-shadow), 0 0 60px rgba(0, 212, 255, 0.03);
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .card-header .icon-wrapper {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 14px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(255, 45, 117, 0.15));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--neon-blue);
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .card-header h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 40%, var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-header .sub {
+            color: var(--text-secondary);
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .card-header .sub .highlight {
+            color: var(--neon-pink);
+            -webkit-text-fill-color: var(--neon-pink);
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            padding: 10px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid var(--glass-border);
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-item .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-item .dot.green {
+            background: #22c55e;
+            animation: dotPulse 2s infinite;
+        }
+        .status-item .dot.blue {
+            background: var(--neon-blue);
+            animation: dotPulse 2s infinite 0.5s;
+        }
+        .status-item .dot.gold {
+            background: var(--neon-gold);
+            animation: dotPulse 2s infinite 1s;
+        }
+        .status-item .dot.red {
+            background: #ef4444;
+            animation: dotPulse 1s infinite;
+        }
+
+        @keyframes dotPulse {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.3;
+                transform: scale(0.7);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group label i {
+            margin-right: 6px;
+            color: var(--neon-blue);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-secondary);
+            opacity: 0.3;
+            font-weight: 400;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.05);
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-send {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Orbitron', monospace;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: #fff;
+            box-shadow: 0 4px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .btn-send::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .btn-send:hover::before {
+            left: 100%;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(0, 212, 255, 0.35);
+        }
+
+        .btn-send:active {
+            transform: scale(0.97);
+        }
+
+        .btn-send .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn-send.loading .spinner {
+            display: inline-block;
+        }
+        .btn-send.loading .btn-text {
+            display: none;
+        }
+        .btn-send.loading .btn-icon {
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .result-box {
+            margin-top: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .result-box .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .result-box .result-header span {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .result-box .result-header .actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .result-box .result-header .actions button {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .result-box .result-header .actions button:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .result-box .result-header .actions .copy:hover {
+            color: var(--neon-blue);
+        }
+        .result-box .result-header .actions .clear:hover {
+            color: var(--neon-pink);
+        }
+
+        .result-box .result-body {
+            padding: 16px;
+            max-height: 350px;
+            overflow: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.8;
+            color: #a5f3fc;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .result-box .result-body .empty {
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 30px 10px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .result-box .result-body .empty i {
+            font-size: 36px;
+            opacity: 0.15;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .result-box .result-body .loader {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 25px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-secondary);
+        }
+
+        .result-box .result-body .loader .spinner {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--glass-border);
+            border-top-color: var(--neon-blue);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .result-box .result-body .error {
+            color: #f87171;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .result-box .result-body .success {
+            color: #4ade80;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .card-footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+        }
+
+        .card-footer .brand {
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-footer a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .card-footer a:hover {
+            color: var(--neon-pink);
+        }
+
+        .card-footer .divider {
+            opacity: 0.2;
+            margin: 0 6px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            padding: 12px 24px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success {
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+        .toast.success i {
+            color: #22c55e;
+        }
+        .toast.error {
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        .toast.error i {
+            color: #ef4444;
+        }
+        .toast.info {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+        .toast.info i {
+            color: var(--neon-blue);
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-blue);
+            border-radius: 4px;
+        }
+
+        .method-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .method-selector button {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--text-secondary);
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .method-selector button.active {
+            border-color: var(--neon-blue);
+            color: var(--neon-blue);
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.05);
+        }
+
+        .method-selector button:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+        }
+
+        @media (max-width: 500px) {
+            .main-card {
+                padding: 24px 16px;
+                border-radius: 24px;
+            }
+            .card-header h1 {
+                font-size: 20px;
+            }
+            .card-header .icon-wrapper {
+                width: 60px;
+                height: 60px;
+                font-size: 26px;
+            }
+            .status-bar {
+                gap: 10px;
+                padding: 8px 12px;
+            }
+            .status-item {
+                font-size: 10px;
+            }
+            .btn-send {
+                font-size: 13px;
+                padding: 14px;
+            }
+            .toast {
+                width: calc(100% - 32px);
+                font-size: 13px;
+                padding: 12px 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .main-card {
+                padding: 16px 12px;
+            }
+            .card-header h1 {
+                font-size: 17px;
+            }
+            .form-group input {
+                font-size: 14px;
+                padding: 12px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="grid-bg"></div>
+
+    <div class="main-card">
+
+        <div class="card-header">
+            <div class="icon-wrapper">
+                <i class="fas fa-users"></i>
+            </div>
+            <h1>5 LOBBY PRO</h1>
+            <div class="sub">
+                <span class="highlight">⚡</span> KIRIM INVITE 5 PLAYER <span class="highlight">⚡</span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="dot green" id="status-dot"></span> 
+                <span id="status-text">API ONLINE</span>
+            </div>
+            <div class="status-item">
+                <span class="dot blue"></span> READY
+            </div>
+            <div class="status-item">
+                <span class="dot gold"></span> v4.0
+            </div>
+        </div>
+
+        <!-- METHOD SELECTOR -->
+        <div class="method-selector">
+            <button class="active" data-method="direct" onclick="setMethod('direct')">
+                <i class="fas fa-bolt"></i> Direct
+            </button>
+            <button data-method="proxy" onclick="setMethod('proxy')">
+                <i class="fas fa-shield-alt"></i> Proxy
+            </button>
+            <button data-method="jsonp" onclick="setMethod('jsonp')">
+                <i class="fas fa-code"></i> JSONP
+            </button>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-user"></i> UID TARGET</label>
+            <input type="text" id="lobby-uid" placeholder="Masukkan UID target..." value="2597076984">
+        </div>
+
+        <button class="btn-send" id="btn-send" onclick="call5Lobby()">
+            <span class="btn-icon"><i class="fas fa-paper-plane"></i></span>
+            <span class="btn-text">KIRIM 5 LOBBY</span>
+            <span class="spinner"></span>
+        </button>
+
+        <div class="result-box">
+            <div class="result-header">
+                <span><i class="fas fa-code"></i> RESPONSE</span>
+                <div class="actions">
+                    <button class="copy" onclick="copyResult()"><i class="fas fa-copy"></i> Copy</button>
+                    <button class="clear" onclick="clearResult()"><i class="fas fa-trash"></i> Clear</button>
+                </div>
+            </div>
+            <div class="result-body" id="result-body">
+                <div class="empty">
+                    <i class="fas fa-inbox"></i>
+                    <span>Masukkan UID dan kirim request</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <span class="brand">⚡ FIF X AI</span>
+            <span class="divider">|</span>
+            <span>Powered by SAM AI V8</span>
+            <span class="divider">|</span>
+            <a href="https://t.me/STAR_APIS" target="_blank">@STAR_APIS</a>
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-msg">Success!</span>
+    </div>
+
+    <script>
+        // ============================================================
+        //  KONFIGURASI API
+        // ============================================================
+
+        const BASE_URL = 'https://emoteapi-5lobbyapi.stargmr.pro';
+        const API_ENDPOINT = '/api/public/5';
+
+        // DAFTAR PROXY YANG BISA DICOBA
+        const PROXIES = [
+            'https://corsproxy.io/?',
+            'https://api.allorigins.win/raw?url=',
+            'https://cors-anywhere.herokuapp.com/',
+            'https://proxy.cors.sh/',
+        ];
+
+        let currentMethod = 'direct';
+        let currentProxyIndex = 0;
+
+        // ============================================================
+        //  TOAST NOTIFICATION
+        // ============================================================
+
+        let toastTimer;
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            const el = document.getElementById('toast-msg');
+            toast.className = 'toast ' + type;
+            el.textContent = msg;
+            clearTimeout(toastTimer);
+            void toast.offsetWidth;
+            toast.classList.add('show');
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        // ============================================================
+        //  METHOD SELECTOR
+        // ============================================================
+
+        function setMethod(method) {
+            currentMethod = method;
+            document.querySelectorAll('.method-selector button').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.method === method);
+            });
+            showToast(`🔄 Method: ${method.toUpperCase()}`, 'info');
+            updateStatus(`Method: ${method.toUpperCase()}`, 'blue');
+        }
+
+        function updateStatus(text, color = 'green') {
+            document.getElementById('status-text').textContent = text;
+            const dot = document.getElementById('status-dot');
+            dot.className = 'dot ' + color;
+        }
+
+        // ============================================================
+        //  RESULT HELPER
+        // ============================================================
+
+        function setResult(html, loading = false) {
+            const body = document.getElementById('result-body');
+            if (loading) {
+                body.innerHTML = `
+                    <div class="loader">
+                        <div class="spinner"></div>
+                        <span>${html}</span>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = html;
+            }
+        }
+
+        function formatJSON(data) {
+            return `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        }
+
+        // ============================================================
+        //  COPY & CLEAR
+        // ============================================================
+
+        function copyResult() {
+            const body = document.getElementById('result-body');
+            const pre = body.querySelector('pre');
+            if (!pre) return showToast('Tidak ada data untuk di-copy', 'error');
+            const text = pre.textContent;
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('✅ Data copied!', 'success');
+                }).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('✅ Data copied!', 'success');
+            } catch (e) {
+                showToast('❌ Gagal copy', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function clearResult() {
+            const body = document.getElementById('result-body');
+            body.innerHTML = `
+                <div class="empty">
+                    <i class="fas fa-inbox"></i>
+                    <span>Result cleared</span>
+                </div>
+            `;
+            showToast('🧹 Cleared!', 'info');
+        }
+
+        // ============================================================
+        //  MAIN API CALL - DENGAN MULTIPLE METHOD
+        // ============================================================
+
+        async function call5Lobby() {
+            const uid = document.getElementById('lobby-uid').value.trim();
+            if (!uid) return showToast('Masukkan UID target!', 'error');
+
+            const btn = document.getElementById('btn-send');
+            btn.classList.add('loading');
+            updateStatus('🔄 Loading...', 'gold');
+
+            setResult('⏳ Mengirim request 5 lobby...', true);
+
+            const targetUrl = `${BASE_URL}${API_ENDPOINT}?uid=${uid}`;
+            console.log('📡 Target URL:', targetUrl);
+            console.log('📡 Method:', currentMethod);
+
+            try {
+                let data = null;
+                let usedProxy = '';
+
+                // COBA DENGAN METHOD YANG DIPILIH
+                switch(currentMethod) {
+                    case 'direct':
+                        data = await callDirect(targetUrl);
+                        usedProxy = 'Direct (No Proxy)';
+                        break;
+                    case 'proxy':
+                        const proxyResult = await callWithProxy(targetUrl);
+                        data = proxyResult.data;
+                        usedProxy = proxyResult.proxy;
+                        break;
+                    case 'jsonp':
+                        data = await callJSONP(targetUrl);
+                        usedProxy = 'JSONP Method';
+                        break;
+                    default:
+                        throw new Error('Method tidak dikenal');
+                }
+
+                // CEK APAKAH ADA ERROR DARI API
+                if (data && data.status === 'error') {
+                    throw new Error(data.message || 'API returned error');
+                }
+
+                // TAMPILKAN RESPONSE
+                const resultHtml = `
+                    <div class="success">✅ Method: ${usedProxy}</div>
+                    ${formatJSON(data)}
+                `;
+                setResult(resultHtml);
+
+                // HITUNG TOTAL BOTS
+                let totalBots = '?';
+                if (data) {
+                    if (data.results) {
+                        if (typeof data.results === 'object' && !Array.isArray(data.results)) {
+                            totalBots = Object.keys(data.results).length;
+                        } else if (Array.isArray(data.results)) {
+                            totalBots = data.results.length;
+                        }
+                    } else if (data.total_bots) {
+                        totalBots = data.total_bots;
+                    } else if (data.total) {
+                        totalBots = data.total;
+                    }
+                }
+
+                updateStatus('✅ Success', 'green');
+                showToast(`✅ 5 lobby sent! Total bots: ${totalBots}`, 'success');
+
+            } catch (error) {
+                console.error('❌ Error:', error);
+                setResult(`
+                    <div class="error">❌ Error: ${error.message}</div>
+                    <div style="color: var(--text-secondary); font-family: Inter; margin-top: 10px; font-size: 11px;">
+                        💡 Coba ganti method ke Proxy atau JSONP
+                    </div>
+                `);
+                updateStatus('❌ Error', 'red');
+                showToast(`❌ ${error.message}`, 'error');
+            }
+
+            btn.classList.remove('loading');
+        }
+
+        // ============================================================
+        //  METHOD: DIRECT FETCH
+        // ============================================================
+
+        async function callDirect(url) {
+            const response = await fetch(url, {
+                method: 'GET',
+                headers: {
+                    'Accept': 'application/json',
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status} - ${response.statusText}`);
+            }
+
+            return await response.json();
+        }
+
+        // ============================================================
+        //  METHOD: PROXY
+        // ============================================================
+
+        async function callWithProxy(url) {
+            let lastError = null;
+
+            // COBA SEMUA PROXY
+            for (let i = 0; i < PROXIES.length; i++) {
+                try {
+                    const proxyUrl = PROXIES[i] + encodeURIComponent(url);
+                    console.log(`🔄 Mencoba proxy ${i+1}:`, PROXIES[i]);
+
+                    const response = await fetch(proxyUrl, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json',
+                            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                        }
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        return { data, proxy: PROXIES[i] };
+                    }
+                } catch (e) {
+                    lastError = e;
+                    console.warn(`Proxy ${i+1} gagal:`, e.message);
+                }
+            }
+
+            throw new Error(`Semua proxy gagal. Error terakhir: ${lastError?.message || 'Unknown'}`);
+        }
+
+        // ============================================================
+        //  METHOD: JSONP (untuk CORS issue)
+        // ============================================================
+
+        function callJSONP(url) {
+            return new Promise((resolve, reject) => {
+                const callbackName = 'jsonp_callback_' + Date.now();
+                const script = document.createElement('script');
+                
+                // Tambahkan callback ke URL
+                const separator = url.includes('?') ? '&' : '?';
+                const jsonpUrl = url + separator + 'callback=' + callbackName;
+
+                // Definisikan callback global
+                window[callbackName] = function(data) {
+                    delete window[callbackName];
+                    document.body.removeChild(script);
+                    resolve(data);
+                };
+
+                script.src = jsonpUrl;
+                script.onerror = function() {
+                    delete window[callbackName];
+                    document.body.removeChild(script);
+                    reject(new Error('JSONP request failed'));
+                };
+
+                // Timeout
+                const timeout = setTimeout(() => {
+                    delete window[callbackName];
+                    document.body.removeChild(script);
+                    reject(new Error('JSONP request timeout'));
+                }, 15000);
+
+                // Cleanup timeout jika sukses
+                const originalCallback = window[callbackName];
+                window[callbackName] = function(data) {
+                    clearTimeout(timeout);
+                    originalCallback(data);
+                };
+
+                document.body.appendChild(script);
+            });
+        }
+
+        // ============================================================
+        //  ENTER KEY SUPPORT
+        // ============================================================
+
+        document.getElementById('lobby-uid').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                call5Lobby();
+            }
+        });
+
+        // ============================================================
+        //  CONSOLE WELCOME
+        // ============================================================
+
+        console.log('🔥 5 LOBBY PRO v4.0 LOADED!');
+        console.log('⚡ Powered by SAM AI V8');
+        console.log('📡 Base URL:', BASE_URL);
+        console.log('📡 Endpoint:', API_ENDPOINT);
+        console.log('📡 Proxy tersedia:', PROXIES.length);
+        console.log('💡 Pilih method: Direct, Proxy, atau JSONP');
+        console.log('📝 Contoh Request:', `${BASE_URL}${API_ENDPOINT}?uid=2597076984`);
+    </script>
+
+</body>
+</html>
